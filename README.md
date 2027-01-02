@@ -1,49 +1,125 @@
-# Articulous
+<div align="center">
 
-**Open-source Universal Local MCP Hub** by **Maithil Studios** — expose local **Blender 4.x/5.x**, **Scoped Local Folders**, **DaVinci Resolve**, **OBS Studio**, and **Adobe After Effects & Photoshop** to **Claude, ChatGPT, Gemini, Cursor**, or any MCP-compatible AI client over one permanent **HTTPS Streamable HTTP** endpoint (`https://<your-domain>/mcp`).
+```text
+ █████╗ ██████╗ ████████╗██╗ ██████╗██╗   ██╗██╗      ██████╗ ██╗   ██╗███████╗
+██╔══██╗██╔══██╗╚══██╔══╝██║██╔════╝██║   ██║██║     ██╔═══██╗██║   ██║██╔════╝
+███████║██████╔╝   ██║   ██║██║     ██║   ██║██║     ██║   ██║██║   ██║███████╗
+██╔══██║██╔══██╗   ██║   ██║██║     ██║   ██║██║     ██║   ██║██║   ██║╚════██║
+██║  ██║██║  ██║   ██║   ██║╚██████╗╚██████╔╝███████╗╚██████╔╝╚██████╔╝███████║
+╚═╝  ╚═╝╚═╝  ╚═╝   ╚═╝   ╚═╝ ╚═════╝ ╚═════╝ ╚══════╝ ╚═════╝  ╚═════╝ ╚══════╝
+```
 
-Download one portable Windows `.exe`, or run/build directly from source under the **MIT License**.
+### Universal Local MCP Hub · 5 Apps · 47 Tools · One Permanent HTTPS Endpoint
 
----
+[![Release](https://img.shields.io/github/v/release/vickysahuhere/Articulous?color=FF5C00&label=Release)](https://github.com/vickysahuhere/Articulous/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-161412.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20%7C%20macOS-0078D4.svg)](https://github.com/vickysahuhere/Articulous/releases/latest)
+[![MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP-10B981.svg)](#connect-any-ai-client)
 
-## Download
+**Expose local Blender 4.x/5.x, Scoped Folders, DaVinci Resolve, OBS Studio, and Adobe After Effects & Photoshop to Claude, ChatGPT, Gemini, Cursor, or any MCP client.**
 
-Grab the latest **`Articulous.exe`** from **[Releases](https://github.com/vickysahuhere/Articulous/releases/latest)**.
+[⬇ Download Latest `Articulous.exe`](https://github.com/vickysahuhere/Articulous/releases/latest) · [Architecture](#-architecture) · [Setup Flow](#-first-run-flow) · [All 47 Tools](#-modules--tools-47) · [Build from Source](#-run--build-from-source)
 
----
-
-## Features
-
-- **5 Live Toggleable MCP Modules (47 Tools Total)**
-  - **Blender 4.x / 5.x** (`13 tools`, default **ON**) — Bundled add-on (`blender_bridge_addon.py`) with 1-click auto-install & auto-enable, scene/object/node inspection, Poly Haven assets, `bpy` execution, and the interactive **`look` MCP App (SEP-1865)** viewport widget with click-to-mention raycast picking.
-  - **Local Folders** (`11 tools`, default **ON**) — Scoped filesystem access with per-folder **Active** (ON), **Write** (OFF), and **Delete** (OFF) toggles, path-traversal/symlink blocking, and `.env`/secret-file blocking.
-  - **DaVinci Resolve** (`8 tools`, default **OFF**) — Official `DaVinciResolveScript` local API with `resolve_look`, timelines, media pool, render queue, and Python scripting.
-  - **OBS Studio** (`8 tools`, default **OFF**) — Pure-stdlib **OBS WebSocket v5** client (zero extra pip deps, SHA-256 auth) with `obs_look`, scene switching, source visibility, recording, and streaming control.
-  - **After Effects & Photoshop** (`7 tools`, default **OFF**) — ExtendScript / COM automation with `photoshop_look`, `aftereffects_look`, layers, comps, and script execution.
-- **Direct ngrok Installer with Live Progress** — Streams and extracts the official ngrok binary in memory into `%APPDATA%\Articulous\bin\` with live `%` and `MB / MB` progress (no `winget` or admin rights required), plus package-manager fallbacks and WinGet path scanning.
-- **Smart Doctor & PowerShell Checks** — Automated hop-by-hop diagnostics with 1-click fixes and copyable PowerShell check commands (dynamically tailored to each PC with proper `cd` paths).
-- **Native OS Clipboard Copy** — Reliable Win32 `CF_UNICODETEXT` (Windows) / `pbcopy` (macOS) / `wl-copy`/`xclip` (Linux) copy for all buttons.
-- **Developer Mode & Issue Reporter** — Optional dark terminal console, port overrides, tool schemas, and a built-in **Report Issue** button (text + max 3 images, no links allowed).
+</div>
 
 ---
 
-## Quick Start
+## 🏗 Architecture
 
-1. **Launch `Articulous.exe`** (or run `python blender_bridge_app.py`).
-2. **Complete the 4-step Setup Wizard**:
-   - **Add-on:** 1-click install & enable the bundled Blender add-on.
-   - **Tunnel:** Automatic direct `ngrok` download with live progress bar.
-   - **Keys:** Grab your free **ngrok Static Domain** (`Get static domain ↗`) and **Authtoken** (`Get authtoken ↗`).
-   - **Ready:** Copy your permanent endpoint URL (`https://<your-domain>/mcp`).
-3. **Click `Connect`** on the **Deck** and optionally open **Hub** to toggle modules or connect a project folder *(recommended to keep work organized!)*.
+Everything runs locally on `127.0.0.1` and routes through **one single HTTPS `/mcp` endpoint** with instant live ON/OFF module gating:
+
+```mermaid
+flowchart LR
+    subgraph AI["AI Clients & Harnesses"]
+        C1["Claude"]
+        C2["ChatGPT"]
+        C3["Gemini / Antigravity"]
+        C4["Cursor / VS Code"]
+    end
+
+    N["ngrok HTTPS Tunnel<br/>https://&lt;your-domain&gt;/mcp"]
+    H["Articulous FastMCP Hub<br/>127.0.0.1:8000/mcp"]
+    G{"Live Module Gate<br/>_require_module()"}
+
+    subgraph LOCAL["Local Apps & Files (127.0.0.1 only)"]
+        B["Blender 4.x / 5.x<br/>13 tools · TCP :9876"]
+        F["Local Folders<br/>11 tools · Allowlist"]
+        D["DaVinci Resolve<br/>8 tools · Scripting API"]
+        O["OBS Studio<br/>8 tools · WebSocket :4455"]
+        A["After Effects & Photoshop<br/>7 tools · ExtendScript"]
+    end
+
+    C1 & C2 & C3 & C4 -->|Streamable HTTP| N
+    N --> H --> G
+    G -->|ON| B
+    G -->|ON| F
+    G -->|ON| D
+    G -->|ON| O
+    G -->|ON| A
+```
 
 ---
 
-## Connect Any AI Agent / MCP Client
+## 🚀 First-Run Flow
+
+No Python install. No cloning. No `winget` required.
+
+```mermaid
+flowchart TD
+    S0["Download & launch Articulous.exe"] --> S1["Step 1 · Blender Add-on<br/>1-click auto-install & enable"]
+    S1 --> S2["Step 2 · HTTPS Tunnel Agent<br/>Direct in-memory ngrok download<br/>with live MB & % progress bar"]
+    S2 --> S3["Step 3 · ngrok Credentials<br/>Get Static Domain ↗ + Get Authtoken ↗"]
+    S3 --> S4["Step 4 · Ready<br/>Permanent https://&lt;your-domain&gt;/mcp"]
+    S4 --> S5["Click Connect on Deck"]
+    S5 --> S6["Paste URL into Claude / ChatGPT / Gemini / Cursor"]
+```
+
+> **Tip:** Open **Hub → Connected Folders** and assign a project folder so your AI can read briefs, save scripts, and keep renders organized in one place.
+
+---
+
+## 🛡 Local Folders Security Flow
+
+Every filesystem call passes **4 strict gates** before touching disk:
+
+```mermaid
+flowchart LR
+    R["MCP fs_* request"] --> G1{"Folders module<br/>toggled ON?"}
+    G1 -- No --> X1["Reject: disabled"]
+    G1 -- Yes --> G2{"Target folder<br/>Active?"}
+    G2 -- No --> X2["Reject: folder OFF"]
+    G2 -- Yes --> G3{"Inside root &<br/>not .env / key?"}
+    G3 -- No --> X3["Reject: blocked"]
+    G3 -- Yes --> G4{"Permission gate<br/>Read / Write / Delete"}
+    G4 -- Allowed --> OK["Execute safely"]
+    G4 -- Denied --> X4["Reject: toggle OFF"]
+```
+
+- Newly connected folders default to **Read-only** (`Write OFF`, `Delete OFF`).
+- Blocks `../` traversal, absolute paths, symlink escapes, `.env`, `.env.*` (except `.env.example`), `*.pem`, `*.key`, and SSH keys.
+- Directories can never be deleted via `fs_delete` (single files only).
+
+---
+
+## 🧩 Modules & Tools (47)
+
+| Module | Tools | Default | Transport | Highlights |
+| --- | :---: | :---: | --- | --- |
+| **Blender 4.x / 5.x** | 13 | **ON** | Local TCP `:9876` | Bundled add-on, `bpy` execution, Poly Haven CC0 assets, interactive `look` MCP App (SEP-1865) |
+| **Local Folders** | 11 | **ON** | Allowlist | `fs_list_roots`, `fs_list_dir`, `fs_read_file`, `fs_search_files`, `fs_grep_text`, `fs_write_file`, `fs_edit_file`, `fs_create_dir`, `fs_move`, `fs_delete` |
+| **DaVinci Resolve** | 8 | **OFF** | Scripting API | `resolve_look`, timelines, media pool, render queue, `resolve_execute_python` |
+| **OBS Studio** | 8 | **OFF** | WebSocket `:4455` | Pure-stdlib WS v5 (SHA-256 auth), `obs_look`, scenes, source visibility, record & stream control |
+| **After Effects & Photoshop** | 7 | **OFF** | ExtendScript / COM | `photoshop_look`, `aftereffects_look`, layers, comps, `.jsx` execution |
+
+---
+
+## 🔌 Connect Any AI Client
+
+Copy your permanent endpoint from the **Deck** (`Copy Endpoint` or **Quick Connect**):
 
 - **Claude (Web / Desktop):** **Settings → Connectors → Add custom connector** → paste `https://<your-domain>/mcp`.
-- **ChatGPT (Connectors / Developer Mode):** Add a new MCP connector → paste `https://<your-domain>/mcp`.
-- **Gemini / Antigravity / Any Streamable HTTP MCP client:** Point the remote MCP server URL to `https://<your-domain>/mcp`.
+- **ChatGPT (Connectors / Developer Mode):** Add a custom MCP connector → paste `https://<your-domain>/mcp`.
+- **Gemini / Antigravity / Any Streamable HTTP client:** Point remote MCP URL to `https://<your-domain>/mcp`.
 - **Cursor** (`~/.cursor/mcp.json`):
   ```json
   {
@@ -68,30 +144,18 @@ Grab the latest **`Articulous.exe`** from **[Releases](https://github.com/vickys
 
 ---
 
-## Project Structure
+## 🩺 Built-in Diagnostics & Utilities
 
-```text
-blender_bridge_app.py   # Main desktop app, FastMCP hub, ngrok manager, pywebview API
-articulous_ui.py        # Warm-studio desktop UI (Deck, Doctor, Hub, Settings, Wizard)
-diagnostics.py          # Smart Doctor, direct ngrok downloader, PowerShell checks
-blender_bridge_addon.py # Bundled Blender 4.x/5.x TCP MCP add-on
-mcp_app_look.py         # SEP-1865 interactive `look` MCP App HTML/JS viewer
-mcp_registry.py         # Extensible module catalog & tool counter
-mcp_folders.py          # Security-hardened Scoped Local Folders MCP (11 tools)
-mcp_davinci.py          # DaVinci Resolve MCP (8 tools + resolve_look)
-mcp_obs.py              # Pure-stdlib OBS WebSocket v5 MCP (8 tools + obs_look)
-mcp_adobe.py            # After Effects & Photoshop ExtendScript MCP (7 tools + look)
-make_icon.py            # 4x supersampled bunny mascot .ico generator
-build.bat               # Windows PyInstaller build script
-build_macos.sh          # macOS PyInstaller + DMG build script
-.github/workflows/      # Automated Windows & macOS CI builds
-```
+- **Smart Doctor:** Hop-by-hop checks for Blender, sockets, ports, ngrok sessions (`ERR_NGROK_108`), credentials, and live public MCP handshakes — with 1-click fixes.
+- **PowerShell Checks:** Copy-ready diagnostic commands dynamically tailored to **each user's PC paths** (always includes `cd`).
+- **Native Clipboard Copy:** Uses Win32 `CF_UNICODETEXT` / `pbcopy` / `wl-copy` so WebView copy buttons always succeed.
+- **Report Issue Button:** Header message icon accepts **text + up to 3 images** with strict **no-links** validation.
+- **Developer Mode:** Toggle in Settings for dark live-log console, port overrides (`Blender`, `Bridge`, `OBS WS`), and tool schemas.
 
 ---
 
-## Run or Build from Source
+## 💻 Run & Build from Source
 
-### Run locally
 ```bash
 git clone https://github.com/vickysahuhere/Articulous.git
 cd Articulous
@@ -99,26 +163,22 @@ python -m pip install -r requirements.txt
 python blender_bridge_app.py
 ```
 
-### Build Windows `.exe`
-```powershell
-.\build.bat
-```
-
-### Build macOS `.app` / `.dmg`
-```bash
-bash build_macos.sh
-```
+| Target | Command |
+| --- | --- |
+| Windows `.exe` | `.\build.bat` |
+| macOS `.app` / `.dmg` | `bash build_macos.sh` |
 
 ---
 
-## Security & Privacy
+## 🔒 Privacy & Local Storage
 
-- All local app bridges stay strictly on `127.0.0.1` — only the single ngrok HTTPS `/mcp` endpoint is exposed.
-- Credentials and settings stay locally in `%APPDATA%\Articulous\config.json` (macOS: `~/Library/Application Support/Articulous/config.json`).
-- **Local Folders** default to **Read-only** (`Write OFF`, `Delete OFF`), block `..` traversal/symlinks outside each allowed root, and block `.env`, `.env.*` (except `.env.example`), `*.pem`, `*.key`, and SSH private keys.
+- Credentials and settings stay **strictly on your device** in `%APPDATA%\Articulous\config.json` (macOS: `~/Library/Application Support/Articulous/config.json`).
+- No telemetry, no cloud database, no hardcoded keys or domains.
 
 ---
 
-## License
+<div align="center">
 
-Released under the **[MIT License](LICENSE)** by **Maithil Studios** — [maithil.studio](https://maithil.studio) · GitHub [@vickysahuhere](https://github.com/vickysahuhere)
+MIT License · Built by **Maithil Studios** · [maithil.studio](https://maithil.studio) · [@vickysahuhere](https://github.com/vickysahuhere)
+
+</div>
