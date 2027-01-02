@@ -12,7 +12,7 @@
 ### Universal Local MCP Hub · 5 Apps · 47 Tools · One Permanent HTTPS Endpoint
 
 [![Release](https://img.shields.io/github/v/release/vickysahuhere/Articulous?color=FF5C00&label=Release)](https://github.com/vickysahuhere/Articulous/releases/latest)
-[![License: MIT](https://img.shields.io/badge/License-MIT-161412.svg)](LICENSE)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-161412.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20%7C%20macOS-0078D4.svg)](https://github.com/vickysahuhere/Articulous/releases/latest)
 [![MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP-10B981.svg)](#connect-any-ai-client)
 
@@ -179,6 +179,6 @@ python blender_bridge_app.py
 
 <div align="center">
 
-MIT License · Built by **Maithil Studios** · [maithil.studio](https://maithil.studio) · [@vickysahuhere](https://github.com/vickysahuhere)
+[Apache License 2.0](LICENSE) + [NOTICE](NOTICE) (attribution required) · Built by **Maithil Studios** · [maithil.studio](https://maithil.studio) · [@vickysahuhere](https://github.com/vickysahuhere)
 
 </div>
