@@ -1,0 +1,66 @@
+name: Build Articulous v2.0
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+      - name: Generate icon & build Windows EXE
+        run: |
+          python make_icon.py
+          python -m PyInstaller --noconfirm --onefile --windowed `
+            --name Articulous `
+            --icon articulous.ico `
+            --add-data "blender_bridge_addon.py;." `
+            --collect-all webview `
+            --collect-data fastmcp `
+            --collect-data mcp `
+            --copy-metadata fastmcp `
+            --copy-metadata mcp `
+            --exclude-module mcp.cli `
+            --hidden-import articulous_ui `
+            --hidden-import mcp_app_look `
+            --hidden-import diagnostics `
+            --hidden-import fastmcp.apps `
+            --hidden-import fastmcp.apps.config `
+            --hidden-import uvicorn.logging `
+            --hidden-import uvicorn.loops.auto `
+            --hidden-import uvicorn.protocols.http.auto `
+            --hidden-import uvicorn.protocols.websockets.auto `
+            --hidden-import uvicorn.lifespan.on `
+            --hidden-import PIL.Image `
+            --hidden-import PIL.ImageDraw `
+            blender_bridge_app.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Articulous-Windows-x64
+          path: dist/Articulous.exe
+
+  build-macos:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build macOS .app and .dmg
+        run: |
+          chmod +x build_macos.sh
+          ./build_macos.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Articulous-macOS-arm64
+          path: dist/Articulous-macOS.dmg

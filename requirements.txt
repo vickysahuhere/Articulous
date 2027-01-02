@@ -1,0 +1,5 @@
+fastmcp
+uvicorn
+pywebview
+pillow
+pyinstaller
